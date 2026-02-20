@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pong Multijugador</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hud">
+        <div class="title">Pong Multijugador</div>
+        <div class="scoreboard">
+          <div id="scoreLeft" class="score">0</div>
+          <div class="versus">—</div>
+          <div id="scoreRight" class="score">0</div>
+        </div>
+      </header>
+
+      <main class="game-wrap">
+        <div class="controls-bar">
+          <label class="control">
+            <input type="checkbox" id="localToggle" /> Local 2-player
+          </label>
+          <button id="startLocal" class="btn">Start Local</button>
+          <button id="readyBtn" class="btn">Ready</button>
+        </div>
+        <div class="canvas-outer">
+          <canvas id="gameCanvas" width="600" height="400"></canvas>
+        </div>
+        <div class="overlay" id="overlay">
+          Usa <strong>W/S</strong> o <strong>↑/↓</strong> para mover
+        </div>
+      </main>
+
+      <footer class="legend">
+        Jugador 1: W / S &nbsp; • &nbsp; Jugador 2: ↑ / ↓
+      </footer>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+  </body>
+</html>
